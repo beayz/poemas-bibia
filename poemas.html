@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Galeria - Poemas da Bibia</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-title" onclick="window.location.href='index.html'">
+            Poemas da <span>Bibia</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Início</a>
+            <a href="poemas.html">Poemas</a>
+            <a href="sobre.html">Sobre</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1 style="text-align: center; margin-bottom: 40px;">Explorar Versos</h1>
+        
+        <div class="mensagem" style="padding: 25px; margin-bottom: 40px; display: flex; gap: 15px; flex-wrap: wrap;">
+            <input type="text" id="pesquisa-input" placeholder="Pesquisar por título..." class="input-poesia" style="margin-bottom: 0; flex: 2; min-width: 250px;">
+            
+            <select id="filtro-categoria" class="input-poesia" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                <option value="Todos">Todas as Categorias</option>
+                <option value="Poesia">Poesia</option>
+                <option value="Tecnologia">Tecnologia</option>
+                <option value="Reflexão">Reflexão</option>
+                <option value="Sentimentos">Sentimentos</option>
+            </select>
+        </div>
+
+        <div id="feed-poemas"></div>
+    </main>
+
+    <footer><p>&copy; 2026 Poemas da Bibia.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Poemas da Bibia</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-title" onclick="window.location.href='index.html'">
+            Poemas da <span>Bibia</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Início</a>
+            <a href="poemas.html">Poemas</a>
+            
+            <div class="notificacao-wrapper" style="display: none;"> 
+                <button id="btn-notificacoes" onclick="toggleNotificacoes()">
+                    <img src="sino.png" alt="Sino" style="width: 24px; height: 24px; filter: invert(1);"> 
+                    <span id="notificacao-badge" style="display:none;">0</span>
+                </button>
+                
+                <div id="painel-notificacoes">
+                    <h3>Notificações</h3>
+                    <div id="lista-notificacoes-area">
+                        <p class="sem-notif">Nenhuma nova interação.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="sobre.html">Sobre</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <h1 class="titulo-principal">Onde as palavras se encontram</h1>
+            <p class="subtitulo">Bem-vindo(a) ao meu site de poemas autorais.</p>
+        </section>
+
+        <section class="intro-container">
+            <div class="intro-content">
+                <span class="intro-label">Pequena introdução</span>
+                <h2 class="intro-title">Codificar e escrever é incrível.</h2>
+                <p class="apresentacao">
+                    Cada poema aqui representa sentimentos e emoções reais, escritos de forma única e pessoal. 
+                    Neste espaço, uno duas paixões: a programação e a poesia.
+                </p>
+                <div class="intro-signature">Bibia — Talvez poetisa e futura Full-Stack</div>
+            </div>
+        </section>
+
+        <div id="auth-section" class="card-login">
+            <div class="login-header">
+                <span class="icon-clube">✦</span>
+                <h2>Venha conhecer meu lado poético</h2>
+                <p>Conheça o meu e descubra o seu!</p>
+            </div>
+            <div class="input-group">
+                <input type="email" id="login-email" placeholder="E-mail" class="input-poesia" required>
+                <input type="password" id="login-senha" placeholder="Senha" class="input-poesia" required>
+            </div>
+
+            <div style="margin-bottom: 20px; display: flex; justify-content: center;">
+                <div class="h-captcha" data-sitekey="b500c740-11e0-49e8-a8ee-f31204ec932a"></div>
+            </div>
+
+            <div class="login-actions">
+                <button onclick="fazerLogin()" class="botao-publicar btn-entrar">Entrar</button>
+                <button onclick="solicitarResetSenha()" class="btn-secundario">Esqueci minha senha</button>
+                <button onclick="fazerCadastro()" class="btn-secundario">Criar Conta</button>
+            </div>
+            <div id="login-error" class="error-msg" style="display: none;"></div>
+        </div>
+
+        <div id="user-logged-section" class="user-bar" style="display: none;">
+            <p>Olá, <span id="user-email-display" class="highlight"></span>. Bem-vindo(a)!</p>
+            <button onclick="fazerLogout()" class="btn-sair">Sair</button>
+        </div>
+
+        <div id="area-publicacao" class="mensagem" style="display: none; border: none; border-bottom: 1px solid var(--border); padding-bottom: 40px;">
+            <h2 style="font-family: 'Libre Baskerville', serif; margin-bottom: 20px; color: var(--accent);">Nova Composição</h2>
+            <input type="text" id="titulo-input" placeholder="Título do Poema" class="input-poesia">
+            <input type="text" id="categoria-input" list="categorias-sugeridas" placeholder="Categoria" class="input-poesia">
+            <datalist id="categorias-sugeridas">
+                <option value="Poesia"><option value="Tecnologia"><option value="Reflexão"><option value="Sentimentos">
+            </datalist>
+            <textarea id="conteudo-input" class="input-poesia" placeholder="Escreve aqui..." style="height: 200px;"></textarea>
+            <button onclick="publicarPoema()" class="botao-publicar">Publicar poema</button>
+        </div>
+
+        <h2 class="section-divider">Poemas da <span class="highlight">Bibia</span></h2>
+        <div id="feed-poemas"></div>
+    </main>
+
+<div id="modal-reset-senha" class="modal" style="display: none;">
+    <div class="card-login" style="margin-top: 100px;">
+        <div class="login-header">
+            <span class="icon-clube">✦</span>
+            <h2>Nova Senha</h2>
+            <p>Crie uma senha forte para sua conta.</p>
+        </div>
+        <input type="password" id="nova-senha-input" placeholder="Nova Senha (mín. 6 caracteres)" class="input-poesia">
+        <button id="btn-salvar-senha" class="botao-publicar btn-entrar">Salvar Nova Senha</button>
+        <button onclick="fecharModalReset()" class="btn-secundario">Cancelar</button>
+    </div>
+</div>
+
+    <div id="modal-poema" class="modal"></div>
+
+    <footer class="footer-v3">
+        <div class="footer-content">
+            <div class="footer-brand">Poemas da <span>Bibia</span></div>
+            <p class="footer-quote">"Esse é meu lado poético, encontrou o seu?"</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/triz.devs_?igsh=OHowcDZzazFkamJ5" target="_blank">IG</a>
+                <a href="https://github.com/beayz" target="_blank">GH</a>
+                <a href="https://www.linkedin.com/in/beatriz-evangelista-119140257/" target="_blank">IN</a>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 — Desenvolvido por Bibia.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
